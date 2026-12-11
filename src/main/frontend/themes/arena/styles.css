@@ -1,0 +1,533 @@
+
+/* =========================================
+   ARENA ESPORTS - GLOBAL THEME
+   ========================================= */
+
+html {
+    --lumo-base-color: #0b1120;
+    --lumo-primary-color: #8b5cf6;
+    --lumo-primary-text-color: #a78bfa;
+    --lumo-primary-contrast-color: #ffffff;
+
+    --lumo-success-color: #34d399;
+    --lumo-success-text-color: #34d399;
+
+    --lumo-error-color: #ef4444;
+    --lumo-error-text-color: #f87171;
+
+    --lumo-body-text-color: #e2e8f0;
+    --lumo-header-text-color: #f8fafc;
+    --lumo-secondary-text-color: #94a3b8;
+
+    --lumo-border-radius-m: 10px;
+    --lumo-border-radius-l: 16px;
+
+    --lumo-font-family: "Segoe UI", Arial, sans-serif;
+    --lumo-font-size-m: 15px;
+
+    background-color: #0b1120;
+}
+
+body {
+    margin: 0;
+    background: #0b1120;
+}
+
+/* =========================================
+   MAIN LAYOUT
+   ========================================= */
+
+vaadin-app-layout {
+    --vaadin-app-layout-drawer-width: 250px;
+}
+
+vaadin-app-layout::part(navbar) {
+    background: #111827;
+    border-bottom: 1px solid #263247;
+    box-shadow: none;
+}
+
+vaadin-app-layout::part(drawer) {
+    background: #111827;
+    border-right: 1px solid #263247;
+}
+
+.app-header {
+    min-height: 65px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.header-title {
+    font-size: 24px;
+    font-weight: 750;
+    margin: 0;
+    letter-spacing: -0.7px;
+}
+
+.header-subtitle {
+    color: #64748b;
+    font-size: 13px;
+    margin-left: 12px;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
+
+.app-sidebar {
+    padding: 20px 14px;
+    background: #111827;
+}
+
+.sidebar-brand {
+    gap: 5px;
+    padding: 15px 0 25px;
+}
+
+.sidebar-brand vaadin-icon {
+    color: #a78bfa;
+    margin-right: 8px;
+    width: 25px;
+    height: 25px;
+}
+
+.brand-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: 1px;
+}
+
+.brand-accent {
+    font-size: 18px;
+    font-weight: 800;
+    color: #a78bfa;
+}
+
+.sidebar-section {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    padding: 0 10px;
+    margin-bottom: 8px;
+}
+
+.sidebar-nav {
+    width: 100%;
+}
+
+vaadin-side-nav-item {
+    margin-bottom: 6px;
+    border-radius: 9px;
+}
+
+vaadin-side-nav-item::part(link) {
+    border-radius: 9px;
+    padding: 12px;
+    transition: background 180ms ease;
+}
+
+vaadin-side-nav-item::part(link):hover {
+    background: #253047;
+}
+
+vaadin-side-nav-item[current]::part(link) {
+    background: rgba(139, 92, 246, 0.18);
+    color: #c4b5fd;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 10px;
+    border-top: 1px solid #263247;
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* =========================================
+   PAGE LAYOUT
+   ========================================= */
+
+.dashboard-view,
+.management-view {
+    background: #0b1120;
+    padding: 28px;
+    box-sizing: border-box;
+    min-width: 0;
+    overflow: auto;
+    animation: page-enter 300ms ease-out;
+}
+
+.dashboard-view h2,
+.management-view h2 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   DASHBOARD STATISTICS
+   ========================================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 18px;
+    margin: 12px 0 24px;
+}
+
+.stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-height: 125px;
+    padding: 22px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #1e293b,
+        #151e30
+    );
+
+    border: 1px solid #2d3b51;
+    border-radius: 15px;
+
+    box-shadow: 0 6px 20px
+        rgba(0, 0, 0, 0.12);
+
+    transition:
+        transform 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+
+    animation: card-enter 400ms ease-out;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #8b5cf6;
+
+    box-shadow: 0 10px 25px
+        rgba(139, 92, 246, 0.12);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 11px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.stat-purple {
+    color: #a78bfa;
+    background: rgba(139, 92, 246, 0.16);
+}
+
+.stat-blue {
+    color: #60a5fa;
+    background: rgba(59, 130, 246, 0.16);
+}
+
+.stat-green {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.16);
+}
+
+.stat-yellow {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.16);
+}
+
+.stat-pink {
+    color: #f472b6;
+    background: rgba(236, 72, 153, 0.16);
+}
+
+.stat-label {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.stat-value {
+    display: block;
+    font-size: 30px;
+    font-weight: 750;
+    color: #f8fafc;
+    margin-top: 20px;
+    letter-spacing: -0.8px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   DASHBOARD SECTIONS
+   ========================================= */
+
+.dashboard-section {
+    padding: 24px;
+    box-sizing: border-box;
+    background: #151e30;
+    border: 1px solid #263247;
+    border-radius: 15px;
+}
+
+.dashboard-section h3 {
+    margin: 0 0 20px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+/* =========================================
+   MANAGEMENT FORMS
+   ========================================= */
+
+.management-view vaadin-form-layout {
+    background: #151e30;
+    border: 1px solid #263247;
+    border-radius: 15px;
+    padding: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 10px 0;
+}
+
+vaadin-text-field::part(input-field),
+vaadin-email-field::part(input-field),
+vaadin-combo-box::part(input-field),
+vaadin-date-picker::part(input-field),
+vaadin-time-picker::part(input-field) {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    min-height: 44px;
+    transition: border-color 160ms ease;
+}
+
+vaadin-text-field:hover::part(input-field),
+vaadin-email-field:hover::part(input-field),
+vaadin-combo-box:hover::part(input-field),
+vaadin-date-picker:hover::part(input-field),
+vaadin-time-picker:hover::part(input-field) {
+    border-color: #8b5cf6;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+vaadin-button {
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 8px;
+    transition:
+        transform 150ms ease,
+        filter 150ms ease,
+        background 150ms ease;
+}
+
+vaadin-button:not([disabled]):hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+}
+
+vaadin-button:not([disabled]):active {
+    transform: scale(0.97);
+}
+
+vaadin-button[theme~="primary"] {
+    background: #7c3aed;
+    color: white;
+}
+
+vaadin-button[theme~="success"] {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.12);
+}
+
+vaadin-button[theme~="error"] {
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.12);
+}
+
+vaadin-button[theme~="error"][theme~="primary"] {
+    background: #dc2626;
+    color: white;
+}
+
+/* =========================================
+   DATA TABLES
+   ========================================= */
+
+vaadin-grid {
+    background: #151e30;
+    border: 1px solid #263247;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+vaadin-grid::part(header-cell) {
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+vaadin-grid::part(body-cell) {
+    background: #151e30;
+    border-color: #263247;
+    color: #e2e8f0;
+}
+
+vaadin-grid::part(selected-row-cell) {
+    background: #30234d;
+    color: #e9d5ff;
+}
+
+/* =========================================
+   ANIMATIONS
+   ========================================= */
+
+@keyframes page-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stat-card:nth-child(2) {
+    animation-delay: 30ms;
+}
+
+.stat-card:nth-child(3) {
+    animation-delay: 60ms;
+}
+
+.stat-card:nth-child(4) {
+    animation-delay: 90ms;
+}
+
+.stat-card:nth-child(5) {
+    animation-delay: 120ms;
+}
+
+.stat-card:nth-child(6) {
+    animation-delay: 150ms;
+}
+
+.stat-card:nth-child(7) {
+    animation-delay: 180ms;
+}
+
+.stat-card:nth-child(8) {
+    animation-delay: 210ms;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .dashboard-view,
+    .management-view {
+        padding: 16px;
+    }
+
+    .header-subtitle {
+        display: none;
+    }
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin: 12px 0 24px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-value {
+        font-size: 24px;
+    }
+
+    .dashboard-section,
+    .management-view vaadin-form-layout {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-view,
+    .management-view,
+    .stat-card,
+    vaadin-button {
+        animation: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
